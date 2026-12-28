@@ -15,12 +15,22 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ResourceCompile Include="HoloView.rc" />
+    <Image Include="HoloView.ico" />
+  </ItemGroup>
+  <ItemGroup>
     <ClInclude Include="ViewerWindow.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="WelcomeLayer.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="ViewerWindow.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="WelcomeLayer.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="Main.cpp">

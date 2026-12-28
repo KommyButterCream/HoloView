@@ -1,6 +1,7 @@
 #include "ViewerWindow.h"
 
-#include <Windows.h> // for wWinMain, MSG, GetMessageW, TranslateMessage, DispatchMessageW
+#include <Windows.h>
+#include <shellapi.h> // for CommandLineToArgvW
 
 int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int showCommand)
 {
@@ -15,20 +16,30 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int showCommand)
 
 	window.Show(showCommand);
 
-	MSG message{};
+	int count = 0;
+	auto** args = CommandLineToArgvW(GetCommandLineW(), &count);
 
+	if (args != nullptr)
+	{
+		if (count > 1)
+		{
+			window.OpenImage(args[1]);
+		}
+
+		LocalFree(args);
+	}
+
+	MSG message{};
 	BOOL result = 0;
 
 	while ((result = GetMessageW(&message, nullptr, 0, 0)) > 0)
 	{
-		TranslateMessage(&message);
-		DispatchMessageW(&message);
+		if (!window.HandleShortcut(message))
+		{
+			TranslateMessage(&message);
+			DispatchMessageW(&message);
+		}
 	}
 
-	if (result == -1)
-	{
-		return 1;
-	}
-
-	return static_cast<int>(message.wParam);
+	return result == -1 ? 1 : static_cast<int>(message.wParam);
 }

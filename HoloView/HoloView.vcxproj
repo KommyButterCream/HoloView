@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|x64">
@@ -56,7 +56,8 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
     <Manifest>
-      <EnableSegmentHeap>true</EnableSegmentHeap>
+      <EnableDpiAwareness>PerMonitorHighDPIAware</EnableDpiAwareness>
+       <EnableSegmentHeap>true</EnableSegmentHeap>
     </Manifest>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -74,7 +75,8 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
     <Manifest>
-      <EnableSegmentHeap>true</EnableSegmentHeap>
+      <EnableDpiAwareness>PerMonitorHighDPIAware</EnableDpiAwareness>
+       <EnableSegmentHeap>true</EnableSegmentHeap>
     </Manifest>
   </ItemDefinitionGroup>
   <PropertyGroup>
@@ -88,7 +90,7 @@
     </ClCompile>
     <Link>
       <AdditionalLibraryDirectories>$(ImageViewSdkDir);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>D3D11ImageView.lib;dwmapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>D3D11ImageView.lib;dwmapi.lib;Shlwapi.lib;Comdlg32.lib;Shell32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
@@ -96,11 +98,17 @@
     <UpToDateCheckOutput Include="$(OutDir)D3D11ImageView.dll" />
   </ItemGroup>
   <ItemGroup>
+    <ResourceCompile Include="HoloView.rc" />
+    <Image Include="HoloView.ico" />
+  </ItemGroup>
+  <ItemGroup>
     <ClInclude Include="ViewerWindow.h" />
+    <ClInclude Include="WelcomeLayer.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Main.cpp" />
     <ClCompile Include="ViewerWindow.cpp" />
+    <ClCompile Include="WelcomeLayer.cpp" />
   </ItemGroup>
   <Target Name="CopyImageViewDll" AfterTargets="Build">
     <Copy SourceFiles="$(ImageViewSdkDir)\D3D11ImageView.dll" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true" />
