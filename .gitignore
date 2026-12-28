@@ -1,0 +1,25 @@
+# Visual Studio 개인 설정 및 캐시
+.vs/
+*.user
+*.suo
+*.VC.db
+*.VC.opendb
+*.VC.db-shm
+*.VC.db-wal
+
+# 빌드 및 실행 결과
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+ARM64/
+/artifacts/
+/TestResults/
+*.bak
+
+/HoloView.Local.slnx
+/AGENTS.md
+/Shaders/
+/samples/local/
